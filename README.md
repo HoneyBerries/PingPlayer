@@ -67,19 +67,19 @@ Ping colors in the tab list and command output:
 
 ## Building from source
 
-Requires JDK 25 and Maven.
+Requires JDK 25. The Gradle wrapper is included, so no separate Gradle install is needed.
 
 ```sh
 git clone https://github.com/HoneyBerries/PingPlayer.git
 cd PingPlayer
-mvn clean package
+./gradlew build
 ```
 
-The jar is written to `target/pingplayer-<version>.jar`.
+The jar is written to `build/libs/pingplayer-<version>.jar`.
 
 ## Releases
 
-Pushing to `main` runs the [publish workflow](.github/workflows/publish.yml). If the version in `pom.xml` has not been released yet, it builds the plugin, publishes it to Modrinth and creates a GitHub release. Bump the version in `pom.xml` and `plugin.yml` to cut a new release.
+Pushing to `main` runs the [publish workflow](.github/workflows/publish.yml). If the version in `gradle.properties` has not been released yet, it builds the plugin, publishes it to Modrinth and creates a GitHub release. Bump `plugin_version` in `gradle.properties` and the `version` in `plugin.yml` to cut a new release.
 
 ## Contributing
 
