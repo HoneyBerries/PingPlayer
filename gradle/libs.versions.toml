@@ -1,0 +1,10 @@
+[versions]
+# Keep the full stable Paper API pin explicit for Dependabot.
+paper = "26.3.build.272-stable"
+run-paper = "3.1.0"
+
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+
+[plugins]
+run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-paper" }

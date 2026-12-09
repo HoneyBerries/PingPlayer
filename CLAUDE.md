@@ -4,12 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-PingPlayer is a Paper/Folia/Purpur plugin (Minecraft 26.3, Java 25) that provides `/ping`, `/ip` and `/pingplayer` commands and shows color-coded ping in the tab list. Single Maven module, package `me.honeyberries.pingPlayer`. There are no tests and no linter.
+PingPlayer is a Paper/Folia/Purpur plugin (Minecraft 26.3, Java 25) that provides `/ping`, `/ip` and `/pingplayer` commands and shows color-coded ping in the tab list. Single Gradle (Kotlin DSL) project, package `me.honeyberries.pingPlayer`. There are no tests and no linter.
 
 ## Commands
 
-- Build: `mvn clean package` → `target/pingplayer-<version>.jar` (maven-shade runs; `target/original-*.jar` is the unshaded one).
-- There is no run target; test by dropping the jar into a Paper server's `plugins/` folder.
+- Build: `./gradlew build` → `build/libs/pingplayer-<version>.jar`. The plugin has no runtime dependencies, so no shading is done.
+- Run a local test server: `./gradlew runServer` (run-paper, Minecraft 26.3).
+- Use the wrapper (`./gradlew`), not a system Gradle. Build with JDK 25.
 
 ## Architecture
 
@@ -20,8 +21,8 @@ PingPlayer is a Paper/Folia/Purpur plugin (Minecraft 26.3, Java 25) that provide
 
 ## Config and permissions
 
-Adding a command or permission means editing `src/main/resources/plugin.yml` as well as the Java code. `plugin.yml` is Maven-filtered (`filtering` is on in `pom.xml`), and its `version` and `api-version` are set by hand. Permissions are `pingplayer.ping`, `.ip`, `.settings` and `.viewping`. See README.md for the full command and permission tables.
+Adding a command or permission means editing `src/main/resources/plugin.yml` as well as the Java code. `plugin.yml` is not build-filtered; its `version` and `api-version` are hand-set and must match `plugin_version` in `gradle.properties`. Permissions are `pingplayer.ping`, `.ip`, `.settings` and `.viewping`. See README.md for the full command and permission tables.
 
 ## Releases
 
-Pushing to `main` triggers `.github/workflows/publish.yml`. It reads the version from `pom.xml`, skips if a GitHub release `v<version>` already exists, and otherwise publishes to Modrinth (project `4mxNaSgs`, slug `ping-players`) with `Kir-Antipov/mc-publish@v3` and then creates the GitHub release. Bump the version in **both** `pom.xml` and `plugin.yml` to release. The Modrinth step needs a `MODRINTH_TOKEN` repo secret; without it the action only warns, and the GitHub release is still created (so Modrinth gets silently skipped). Licensed GPL-3.0.
+Pushing to `main` triggers `.github/workflows/publish.yml`. It reads `plugin_version` from `gradle.properties`, skips if a GitHub release `v<version>` already exists, and otherwise runs `./gradlew clean build`, publishes to Modrinth (project `4mxNaSgs`, slug `ping-players`) with `Kir-Antipov/mc-publish@v3` and then creates the GitHub release. Bump the version in **both** `gradle.properties` (`plugin_version`) and `plugin.yml` to release. The Modrinth step needs a `MODRINTH_TOKEN` repo secret; without it the action only warns, and the GitHub release is still created (so Modrinth gets silently skipped). Licensed GPL-3.0.
