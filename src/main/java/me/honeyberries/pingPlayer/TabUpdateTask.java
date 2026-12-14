@@ -47,7 +47,8 @@ public class TabUpdateTask implements Runnable {
                 .append(Component.text(" [" + ping + " ms]").color(color));
 
         // Set the player's tab name using the Adventure API
-        player.playerListName(formattedTabName);
+        // Run on the player's own scheduler so this is safe on Folia as well as Paper
+        player.getScheduler().run(plugin, task -> player.playerListName(formattedTabName), null);
 
     }
 
@@ -61,13 +62,13 @@ public class TabUpdateTask implements Runnable {
         List<Integer> pingThresholds = settings.getPingThresholds();
 
         // Determine color based on ping value
-        if (ping <= pingThresholds.get(0)) {
+        if (ping < pingThresholds.get(0)) {
             return NamedTextColor.GREEN; // Green for excellent ping
-        } else if (ping <= pingThresholds.get(1)) {
+        } else if (ping < pingThresholds.get(1)) {
             return NamedTextColor.YELLOW; // Yellow for good ping
-        } else if (ping <= pingThresholds.get(2)) {
+        } else if (ping < pingThresholds.get(2)) {
             return NamedTextColor.GOLD; // Gold for medium ping
-        } else if (ping <= pingThresholds.get(3)) {
+        } else if (ping < pingThresholds.get(3)) {
             return NamedTextColor.RED; // Red for bad ping
         } else {
             return NamedTextColor.DARK_RED; // Dark Red for very bad ping
