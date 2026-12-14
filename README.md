@@ -11,10 +11,10 @@ Available on [Modrinth](https://modrinth.com/plugin/ping-players).
 
 - **Ping command** – check your own ping or another player's with `/ping [player]`
 - **IP command** – view an online player's IP address with `/ip <player>`
-- **Tab list ping** – ping is shown next to each name, color-coded by quality (toggleable)
+- **Tab list ping** – ping is shown next to each name, like `Steve [42 ms]`, with the number color-coded by quality (toggleable)
 - **Configurable thresholds** – tune what counts as excellent, good, medium or bad
 - **Permission based** – every feature has its own permission node
-- **Folia supported**
+- **Folia** – declared as Folia-compatible
 
 ## Compatibility
 
@@ -42,13 +42,28 @@ Available on [Modrinth](https://modrinth.com/plugin/ping-players).
 | `pingplayer.ping` | everyone | Use `/ping` |
 | `pingplayer.ip` | op | Use `/ip` |
 | `pingplayer.settings` | op | Use `/pingplayer` admin commands |
-| `pingplayer.viewping` | everyone | See ping values in the tab list |
+| `pingplayer.viewping` | everyone | Have your own ping shown next to your name in the tab list |
 
 ## Configuration
 
-`plugins/PingPlayer/config.yml` is generated on first start. See [`config.yml`](src/main/resources/config.yml) for the defaults and every option; apply changes with `/pingplayer reload`.
+`plugins/PingPlayer/config.yml` is generated on first start. Apply changes with `/pingplayer reload`.
 
-Ping colors in the tab list and command output:
+| Option | Default | Description |
+|--------|---------|-------------|
+| `show-ping-on-tab` | `true` | Show ping next to player names in the tab list |
+| `ping-thresholds.excellent` | `50` | Ping (ms) below this is excellent |
+| `ping-thresholds.good` | `100` | Below this is good |
+| `ping-thresholds.medium` | `200` | Below this is medium (shown as "ok" in `/ping`) |
+| `ping-thresholds.bad` | `300` | Below this is bad. Anything higher is terrible |
+
+A few things worth knowing:
+
+- The four thresholds are sorted automatically, so the order you write them in doesn't matter. Negative values are rejected and the defaults are used instead.
+- Every time the config is loaded (on startup and on reload), the plugin saves it back to disk with the cleaned-up values.
+- `pingplayer.viewping` is checked on the player whose name is being updated, not on whoever is looking at the tab list. Players who don't have it simply don't get a ping next to their name, for everyone.
+- Setting `show-ping-on-tab` to `false` stops the updates, but names already showing a ping stay that way until those players rejoin.
+
+Ping colors in the tab list and in `/ping` output:
 
 | Color | Quality |
 |-------|---------|
